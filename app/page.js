@@ -60,7 +60,7 @@ export default async function Home() {
       </div></section>
 
       <section><div className="wrap vehicle">
-        <div className="vpic rv" style={SITE.vehicleImage ? { backgroundImage: `url('${SITE.vehicleImage}')` } : undefined}>
+        <div className="vpic rv" role={SITE.vehicleImage ? "img" : undefined} aria-label={SITE.vehicleImage ? "Maruti Suzuki Ertiga, our travel vehicle" : undefined} style={SITE.vehicleImage ? { backgroundImage: `url('${SITE.vehicleImage}')` } : undefined}>
           {!SITE.vehicleImage && <Icon name="car" size={72} strokeWidth={1.2} />}
         </div>
         <div className="rv">
