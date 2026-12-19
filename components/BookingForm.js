@@ -14,7 +14,7 @@ export default function BookingForm({ packages, selected }) {
       const res = await fetch("/api/booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       const out = await res.json();
       if (!res.ok) return setState({ status: "error", error: out.error || "Something went wrong.", summary: "" });
-      const summary = `Hello Vedahi Tours & Travels, I just sent a booking request.\nName: ${data.name}\nTrip: ${data.package || "Custom trip"}\nDate: ${data.date || "Not decided"}\nTravellers: ${data.travellers || "-"}`;
+      const summary = `Hello Vaidahi Tours & Travels, I just sent a booking request.\nName: ${data.name}\nTrip: ${data.package || "Custom trip"}\nDate: ${data.date || "Not decided"}\nTravellers: ${data.travellers || "-"}`;
       setState({ status: "done", error: "", summary });
     } catch {
       setState({ status: "error", error: "Network problem. Please try again or use WhatsApp.", summary: "" });

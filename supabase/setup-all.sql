@@ -1,5 +1,5 @@
 -- ============================================================
--- VEDAHI - ONE-TIME DATABASE SETUP (run once, in one go)
+-- VAIDAHI - ONE-TIME DATABASE SETUP (run once, in one go)
 -- Supabase > SQL Editor > New query > paste ALL of this > Run
 --
 -- BEFORE YOU RUN: search this file for  owner@example.com
@@ -56,7 +56,7 @@ create policy "public sends booking requests" on bookings for insert with check 
 create table admins (email text primary key);
 alter table admins enable row level security;   -- no policies = nobody can read it directly
 
-insert into admins (email) values ('vedahitoursandtravels@gmail.com');
+insert into admins (email) values ('owner@example.com');
 
 create or replace function public.is_admin() returns boolean
 language sql security definer set search_path = public as $$
@@ -153,3 +153,26 @@ create policy "anyone views review photos" on storage.objects for select using (
 create policy "valid review links upload photos" on storage.objects for insert to anon, authenticated
   with check (bucket_id = 'review-photos' and public.valid_review_token((storage.foldername(name))[1]));
 create policy "admins delete review photos" on storage.objects for delete using (bucket_id = 'review-photos' and public.is_admin());
+
+-- ------------------------------------------------------------
+-- 5) Permissions  (from fix-permissions.sql)
+-- ------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+
+-- packages: everyone can read (RLS shows only active ones); admin edits
+grant select on public.packages to anon, authenticated;
+grant insert, update, delete on public.packages to authenticated;
+
+-- bookings: visitors may only INSERT a pending request; admin reads/updates
+grant insert on public.bookings to anon, authenticated;
+grant select, update on public.bookings to authenticated;
+
+-- reviews: everyone reads approved ones (RLS); admin manages
+grant select on public.reviews to anon, authenticated;
+grant insert, update, delete on public.reviews to authenticated;
+
+-- helper functions used by the policies and the review page
+grant execute on function public.is_admin() to anon, authenticated;
+grant execute on function public.valid_review_token(text) to anon, authenticated;
+grant execute on function public.review_info(uuid) to anon, authenticated;
+grant execute on function public.submit_review(uuid, int, text, text[]) to anon, authenticated;

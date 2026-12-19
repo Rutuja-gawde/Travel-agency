@@ -50,7 +50,7 @@ export default function Bookings() {
         {shown.map((b) => {
           const digits = b.phone.replace(/\D/g, "");
           const num = digits.length === 10 ? "91" + digits : digits;
-          const msg = `Hello ${b.customer_name}, this is Vedahi Tours & Travels regarding your booking request${b.package_title ? " for " + b.package_title : ""}.`;
+          const msg = `Hello ${b.customer_name}, this is Vaidahi Tours & Travels regarding your booking request${b.package_title ? " for " + b.package_title : ""}.`;
           return (
             <div className="adm-card" key={b.id}>
               <div className="adm-row">

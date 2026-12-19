@@ -7,7 +7,7 @@ export default function Reviews({ reviews }) {
   if (!reviews.length)
     return (
       <div className="grid">
-        <blockquote className="rev empty rv"><p>Reviews from our travellers will appear here. After your trip, {`we'll`} send you a link to share your experience and photos.</p><footer><b>Vedahi Tours &amp; Travels</b></footer></blockquote>
+        <blockquote className="rev empty rv"><p>Reviews from our travellers will appear here. After your trip, {`we'll`} send you a link to share your experience and photos.</p><footer><b>Vaidahi Tours &amp; Travels</b></footer></blockquote>
       </div>
     );
   return (

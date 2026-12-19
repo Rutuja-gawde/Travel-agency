@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { SITE, waLink } from "../lib/site";
 import Icon from "./Icon";
 
-const HELLO = "Hi! 👋 I'm the Vedahi Tours assistant. Ask me about booking, our vehicle or packages.";
+const HELLO = "Hi! 👋 I'm the Vaidahi Tours assistant. Ask me about booking, our vehicle or packages.";
 const CHIPS = ["How do I book a trip?", "Which vehicle do you have?", "What packages are available?"];
 
 export default function ChatWidget() {
@@ -33,7 +33,7 @@ export default function ChatWidget() {
     <>
       {open && (
         <div className="chat" role="dialog" aria-label="Chat assistant">
-          <div className="chat-h"><b>Vedahi Assistant</b><button onClick={() => setOpen(false)} aria-label="Close chat">✕</button></div>
+          <div className="chat-h"><b>Vaidahi Assistant</b><button onClick={() => setOpen(false)} aria-label="Close chat">✕</button></div>
           <div className="chat-b">
             {msgs.map((m, i) => <div key={i} className={"msg " + m.role}>{m.content}</div>)}
             {msgs.length === 1 && <div className="chips">{CHIPS.map((c) => <button key={c} onClick={() => send(c)}>{c}</button>)}</div>}

@@ -1,4 +1,4 @@
-/* Vedahi Tours & Travels - main stylesheet. Brand colours are the variables at the top (:root). */
+/* Vaidahi Tours & Travels - main stylesheet. Brand colours are the variables at the top (:root). */
 :root{--navy:#0f2a4a;--navy2:#173a63;--yellow:#f5b800;--bg:#ffffff;--soft:#f4f7fb;--text:#1b2a3d;--muted:#5c6b7e;--card:#ffffff;--line:#e3e9f1;color-scheme:light dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a2e;--soft:#0f2138;--text:#e8eef6;--muted:#9fb0c5;--card:#12283f;--line:#223a57}}

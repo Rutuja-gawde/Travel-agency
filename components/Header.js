@@ -21,7 +21,7 @@ export default function Header() {
     <header className={solid || plain ? "solid" : ""}>
       <div className="wrap nav">
         <Link href="/" className="brand">
-          <span className="mark"><img src="/logo.png" alt="Vedahi logo" /></span>
+          <span className="mark"><img src="/logo.png" alt="Vaidahi logo" /></span>
           <span><b>वैदही</b><small>Tours &amp; Travels</small></span>
         </Link>
         <button className={"burger" + (open ? " open" : "")} onClick={() => setOpen(!open)} aria-label="Menu"><span /><span /><span /></button>

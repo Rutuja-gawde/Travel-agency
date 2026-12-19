@@ -1,4 +1,4 @@
-# Vedahi Tours & Travels - Next.js website
+# Vaidahi Tours & Travels - Next.js website
 
 ## Run on your computer
 1. Install Node.js (LTS) from nodejs.org.

@@ -25,13 +25,13 @@ export default async function Home() {
           <div>
             <span className="tag">Safe · Comfortable · Reliable</span>
             <h1>Your Journey, <span>Our Care.</span></h1>
-            <p>Pilgrimages, weekend getaways and family tours. Travel in comfort with Vedahi Tours &amp; Travels.</p>
+            <p>Pilgrimages, weekend getaways and family tours. Travel in comfort with Vaidahi Tours &amp; Travels.</p>
             <div className="cta">
               <Link href="/book" className="btn btn-y">Book a Trip <Icon name="arrow" size={18} /></Link>
               <Link href="/packages" className="btn btn-o">View Packages</Link>
             </div>
           </div>
-          <div className="hero-logo"><img src="/logo.png" alt="Vedahi Tours & Travels logo" /></div>
+          <div className="hero-logo"><img src="/logo.png" alt="Vaidahi Tours & Travels logo" /></div>
         </div>
       </section>
 
@@ -42,7 +42,7 @@ export default async function Home() {
       </div></div>
 
       <section><div className="wrap">
-        <div className="center rv"><p className="eyebrow">Why Vedahi</p><h2>Comfort you can count on</h2><div className="bar" /></div>
+        <div className="center rv"><p className="eyebrow">Why Vaidahi</p><h2>Comfort you can count on</h2><div className="bar" /></div>
         <div style={{ maxWidth: 900, margin: "44px auto 0" }}><Features /></div>
       </div></section>
 

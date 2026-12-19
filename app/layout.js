@@ -8,10 +8,10 @@ import { SITE } from "../lib/site";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "Vedahi Tours & Travels", template: "%s | Vedahi Tours & Travels" },
+  title: { default: "Vaidahi Tours & Travels", template: "%s | Vaidahi Tours & Travels" },
   description: "Safe and comfortable tours and travel services.",
   icons: { icon: "/logo.png", apple: "/logo.png" },
-  openGraph: { title: "Vedahi Tours & Travels", description: "Safe and comfortable tours and travel services.", type: "website", images: ["/logo.png"] },
+  openGraph: { title: "Vaidahi Tours & Travels", description: "Safe and comfortable tours and travel services.", type: "website", images: ["/logo.png"] },
 };
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0f2a4a" };
 
