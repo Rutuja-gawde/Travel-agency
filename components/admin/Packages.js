@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 
-const EMPTY = { title: "", emoji: "🚐", duration: "", description: "", price_note: "", sort_order: 0, active: true, image_url: "" };
+const EMPTY = { title: "", category: "", emoji: "🚐", duration: "", description: "", price_note: "", sort_order: 0, active: true, image_url: "" };
 
 export default function Packages() {
   const [rows, setRows] = useState(null);
@@ -30,7 +30,7 @@ export default function Packages() {
       image_url = supabase.storage.from("package-images").getPublicUrl(path).data.publicUrl;
     }
     const row = {
-      title: form.title.trim(), emoji: form.emoji || "🚐", duration: form.duration || null, description: form.description || null,
+      title: form.title.trim(), category: form.category.trim() || null, emoji: form.emoji || "🚐", duration: form.duration || null, description: form.description || null,
       price_note: form.price_note || null, sort_order: Number(form.sort_order) || 0, active: form.active, image_url,
     };
     const { error } = form.id ? await supabase.from("packages").update(row).eq("id", form.id) : await supabase.from("packages").insert(row);
@@ -49,6 +49,10 @@ export default function Packages() {
     <>
       <form className="form" onSubmit={save}>
         <h3>{form.id ? "Edit package" : "Add a package"}</h3>
+        <div className="two">
+          <label>Category (groups cards under a heading)<input list="pkg-cats" value={form.category} onChange={set("category")} placeholder="e.g. Pilgrimage Yatra" /></label>
+          <datalist id="pkg-cats"><option value="Pilgrimage Yatra" /><option value="Weekend Getaways" /><option value="Family Tours" /><option value="Outstation Cab" /></datalist>
+        </div>
         <div className="two">
           <label>Title<input value={form.title} onChange={set("title")} required placeholder="e.g. Pandharpur Darshan" /></label>
           <label>Duration<input value={form.duration} onChange={set("duration")} placeholder="e.g. 1 Day" /></label>
@@ -74,9 +78,9 @@ export default function Packages() {
         {!rows ? <p>Loading...</p> : !rows.length ? <p style={{ color: "var(--muted)" }}>No packages yet. Add your first one above.</p> : rows.map((p) => (
           <div className="adm-card" key={p.id}>
             <div className="adm-row"><b>{p.emoji} {p.title}</b><span className="badge-s" style={{ background: p.active ? "#1f9d55" : "#999" }}>{p.active ? "visible" : "hidden"}</span></div>
-            <p className="adm-meta">{[p.duration, p.price_note].filter(Boolean).join(" · ")}</p>
+            <p className="adm-meta">{[p.category, p.duration, p.price_note].filter(Boolean).join(" · ")}</p>
             <div className="adm-row" style={{ marginTop: 8 }}>
-              <button className="btn btn-y adm-btn" onClick={() => { setForm({ ...EMPTY, ...p, description: p.description || "", duration: p.duration || "", price_note: p.price_note || "", image_url: p.image_url || "" }); setFile(null); scrollTo({ top: 0, behavior: "smooth" }); }}>Edit</button>
+              <button className="btn btn-y adm-btn" onClick={() => { setForm({ ...EMPTY, ...p, category: p.category || "", description: p.description || "", duration: p.duration || "", price_note: p.price_note || "", image_url: p.image_url || "" }); setFile(null); scrollTo({ top: 0, behavior: "smooth" }); }}>Edit</button>
               <button className="btn adm-btn" style={{ background: "#d33", color: "#fff" }} onClick={() => remove(p)}>Delete</button>
             </div>
           </div>

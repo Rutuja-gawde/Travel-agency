@@ -298,3 +298,13 @@ footer a:hover{color:var(--yellow)}
 .hero-logo{display:grid;place-items:center}
 .hero-logo img{width:min(700px,132%);max-width:none;height:auto;margin:-112px 0;border-radius:0;box-shadow:none;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
 @media (max-width:860px){.mark{width:48px;height:48px}.hero-logo img{width:min(400px,100%);margin:-62px 0}}
+
+/* Rate card on Packages page */
+.rate-card{max-width:620px;margin:0 auto 34px;text-align:center;border:2px dashed var(--line,#d9d9d9);border-radius:14px;padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.rate-card b{font-size:1.5rem}
+.rate-card span{color:var(--muted)}
+
+/* Package categories */
+.cat+.cat{margin-top:56px}
+.cat-h{text-align:center;margin-bottom:26px}
+.cat-h h2{font-size:clamp(1.4rem,3vw,1.9rem)}
