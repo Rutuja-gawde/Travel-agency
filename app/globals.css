@@ -308,3 +308,12 @@ footer a:hover{color:var(--yellow)}
 .cat+.cat{margin-top:56px}
 .cat-h{text-align:center;margin-bottom:26px}
 .cat-h h2{font-size:clamp(1.4rem,3vw,1.9rem)}
+
+/* Itinerary dropdown on package cards */
+.itin{margin:4px 0 14px;border:1px solid var(--line,#ddd);border-radius:10px;padding:0 14px;background:rgba(0,0,0,.02)}
+.itin summary{cursor:pointer;font-weight:700;padding:11px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.itin summary::-webkit-details-marker{display:none}
+.itin summary::after{content:"+";font-size:1.3rem;line-height:1}
+.itin[open] summary::after{content:"\2212"}
+.itin ol{margin:0 0 12px;padding-left:20px;display:grid;gap:7px;font-size:.93rem}
+.itin li b{color:var(--navy)}

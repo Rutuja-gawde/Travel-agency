@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 
-const EMPTY = { title: "", category: "", emoji: "🚐", duration: "", description: "", price_note: "", sort_order: 0, active: true, image_url: "" };
+const EMPTY = { title: "", category: "", itinerary: "", emoji: "🚐", duration: "", description: "", price_note: "", sort_order: 0, active: true, image_url: "" };
 
 export default function Packages() {
   const [rows, setRows] = useState(null);
@@ -30,7 +30,7 @@ export default function Packages() {
       image_url = supabase.storage.from("package-images").getPublicUrl(path).data.publicUrl;
     }
     const row = {
-      title: form.title.trim(), category: form.category.trim() || null, emoji: form.emoji || "🚐", duration: form.duration || null, description: form.description || null,
+      title: form.title.trim(), category: form.category.trim() || null, itinerary: form.itinerary.trim() || null, emoji: form.emoji || "🚐", duration: form.duration || null, description: form.description || null,
       price_note: form.price_note || null, sort_order: Number(form.sort_order) || 0, active: form.active, image_url,
     };
     const { error } = form.id ? await supabase.from("packages").update(row).eq("id", form.id) : await supabase.from("packages").insert(row);
@@ -58,6 +58,7 @@ export default function Packages() {
           <label>Duration<input value={form.duration} onChange={set("duration")} placeholder="e.g. 1 Day" /></label>
         </div>
         <label>Description<textarea rows="3" value={form.description} onChange={set("description")} /></label>
+        <label>Itinerary (shown when visitors click "View itinerary") - one step per line, e.g. "Day 1: Vitthal Rukmini Temple darshan"<textarea rows="6" value={form.itinerary} onChange={set("itinerary")} placeholder={"Day 1: Pickup from your location and drive to Pandharpur\nDay 1: Darshan at Vitthal Rukmini Temple\nDay 2: Return journey"} /></label>
         <div className="two">
           <label>Price note (optional, only real info)<input value={form.price_note} onChange={set("price_note")} placeholder="e.g. Price on request" /></label>
           <label>Icon (emoji, used if no photo)<input value={form.emoji} onChange={set("emoji")} /></label>
@@ -80,7 +81,7 @@ export default function Packages() {
             <div className="adm-row"><b>{p.emoji} {p.title}</b><span className="badge-s" style={{ background: p.active ? "#1f9d55" : "#999" }}>{p.active ? "visible" : "hidden"}</span></div>
             <p className="adm-meta">{[p.category, p.duration, p.price_note].filter(Boolean).join(" · ")}</p>
             <div className="adm-row" style={{ marginTop: 8 }}>
-              <button className="btn btn-y adm-btn" onClick={() => { setForm({ ...EMPTY, ...p, category: p.category || "", description: p.description || "", duration: p.duration || "", price_note: p.price_note || "", image_url: p.image_url || "" }); setFile(null); scrollTo({ top: 0, behavior: "smooth" }); }}>Edit</button>
+              <button className="btn btn-y adm-btn" onClick={() => { setForm({ ...EMPTY, ...p, category: p.category || "", itinerary: p.itinerary || "", description: p.description || "", duration: p.duration || "", price_note: p.price_note || "", image_url: p.image_url || "" }); setFile(null); scrollTo({ top: 0, behavior: "smooth" }); }}>Edit</button>
               <button className="btn adm-btn" style={{ background: "#d33", color: "#fff" }} onClick={() => remove(p)}>Delete</button>
             </div>
           </div>
