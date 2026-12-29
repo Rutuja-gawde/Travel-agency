@@ -26,15 +26,7 @@ export default function PackageGrid({ packages, limit = 99 }) {
             <p>{p.description}</p>
             {p.price_note && <span className="meta">{p.price_note}</span>}
             {p.itinerary && p.itinerary.trim() && (
-              <details className="itin">
-                <summary>View itinerary</summary>
-                <ol>
-                  {p.itinerary.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l, i) => {
-                    const m = l.match(/^([^:]{1,24}):\s*(.+)$/);
-                    return <li key={i}>{m ? <><b>{m[1]}</b> {m[2]}</> : l}</li>;
-                  })}
-                </ol>
-              </details>
+              <Link className="itin-link" href={`/packages/${p.id}`}>View itinerary <Icon name="arrow" size={15} /></Link>
             )}
             <Link className="btn btn-y" href={`/book?package=${encodeURIComponent(p.title)}`}>Request Booking <Icon name="arrow" size={16} /></Link>
           </div>

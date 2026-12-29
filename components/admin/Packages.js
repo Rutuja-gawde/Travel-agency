@@ -58,7 +58,7 @@ export default function Packages() {
           <label>Duration<input value={form.duration} onChange={set("duration")} placeholder="e.g. 1 Day" /></label>
         </div>
         <label>Description<textarea rows="3" value={form.description} onChange={set("description")} /></label>
-        <label>Itinerary (shown when visitors click "View itinerary") - one step per line, e.g. "Day 1: Vitthal Rukmini Temple darshan"<textarea rows="6" value={form.itinerary} onChange={set("itinerary")} placeholder={"Day 1: Pickup from your location and drive to Pandharpur\nDay 1: Darshan at Vitthal Rukmini Temple\nDay 2: Return journey"} /></label>
+        <label>Itinerary (opens when visitors click "View itinerary"). Start each day with "Day 1 - Title", then lines starting with Morning:, Afternoon: or Evening:. Optional picture: "Photo: https://..."<textarea rows="9" value={form.itinerary} onChange={set("itinerary")} placeholder={"Day 1 - Pandharpur Darshan\nMorning: Pickup and drive to Pandharpur\nMorning: Darshan at Vitthal Rukmini Temple\nAfternoon: Pundalik Temple\nEvening: Return journey"} /></label>
         <div className="two">
           <label>Price note (optional, only real info)<input value={form.price_note} onChange={set("price_note")} placeholder="e.g. Price on request" /></label>
           <label>Icon (emoji, used if no photo)<input value={form.emoji} onChange={set("emoji")} /></label>
