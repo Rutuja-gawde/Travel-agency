@@ -344,3 +344,8 @@ footer a:hover{color:var(--yellow)}
 .est-out span{color:var(--muted);font-size:.88rem}
 @media print{header,footer,.chat-fab,.chat,.wa,.print-btn,.itin-foot .btn,.page-hero{display:none!important}.itin-foot .adm-row{display:none}body{background:#fff;color:#000}.rv{opacity:1!important;transform:none!important}.iday{break-inside:avoid}.alt{background:#fff!important}}
 .est.form{border-radius:14px;padding:22px 24px;gap:6px}
+
+.pkg-price{font-size:1.5rem;font-weight:800;color:var(--navy);margin:2px 0}
+.pkg-price small{font-size:.8rem;font-weight:600;color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pkg-price{color:var(--yellow)}}
+.itin-cost{font-size:1.15rem}

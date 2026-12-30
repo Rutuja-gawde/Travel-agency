@@ -39,8 +39,8 @@ export default async function ItineraryPage({ params }) {
         )) : <p className="center" style={{ color: "var(--muted)" }}>The itinerary for this trip will be added soon.</p>}
 
         <div className="itin-foot">
-          {p.price_note && <p><b>Cost:</b> {p.price_note}</p>}
-          <p className="est-note">Suggested plan. Timings are flexible and can be changed to suit you. Toll charges are extra and food and stay are not included. {SITE.owner} confirms the final plan and price.</p>
+          {(p.price != null || p.price_note) && <p className="itin-cost"><b>{p.price != null ? "₹" + Number(p.price).toLocaleString("en-IN") + " only" : ""}</b>{p.price_note ? ` ${p.price_note}` : ""}</p>}
+          <p className="est-note">Suggested plan. Timings are flexible and can be changed to suit you. {SITE.owner} confirms the final plan and what the price includes.</p>
           <div className="adm-row" style={{ justifyContent: "center", marginTop: 14 }}>
             <Link className="btn btn-y" href={`/book?package=${encodeURIComponent(p.title)}`}>Request Booking <Icon name="arrow" size={16} /></Link>
             <PrintButton />

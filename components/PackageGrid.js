@@ -24,6 +24,7 @@ export default function PackageGrid({ packages, limit = 99 }) {
             <h3>{p.title}</h3>
             {p.duration && <span className="meta"><Icon name="clock" size={15} /> {p.duration}</span>}
             <p>{p.description}</p>
+            {p.price != null && <div className="pkg-price">₹{Number(p.price).toLocaleString("en-IN")} <small>only</small></div>}
             {p.price_note && <span className="meta">{p.price_note}</span>}
             {p.itinerary && p.itinerary.trim() && (
               <Link className="itin-link" href={`/packages/${p.id}`}>View itinerary <Icon name="arrow" size={15} /></Link>
